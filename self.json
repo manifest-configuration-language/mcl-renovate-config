@@ -1,0 +1,31 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Update pinned references to manifest-configuration-language/mcl-renovate-config",
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "manifest-configuration-language/mcl-renovate-config",
+      "managerFilePatterns": [
+        "/^renovate\\.json5?$/",
+        "/^\\.github/renovate\\.json5?$/",
+        "/^\\.gitlab/renovate\\.json5?$/",
+        "/^\\.renovaterc\\.json$/",
+        "/^\\.renovaterc$/"
+      ],
+      "matchStrings": [
+        "['\"]github>manifest-configuration-language/mcl-renovate-config#(?<currentValue>[^'\" \\n\\(]+)",
+        "['\"]github>manifest-configuration-language/mcl-renovate-config:[^'\"#\\n]+#(?<currentValue>[^'\" \\n\\(]+)",
+        "['\"]github>manifest-configuration-language/mcl-renovate-config/[^'\"#\\n]+#(?<currentValue>[^'\" \\n\\(]+)"
+      ]
+    }
+  ],
+  "packageRules": [
+    {
+      "groupName": "manifest-configuration-language/mcl-renovate-config",
+      "matchPackageNames": [
+        "manifest-configuration-language/mcl-renovate-config"
+      ]
+    }
+  ]
+}

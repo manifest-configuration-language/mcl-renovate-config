@@ -1,0 +1,7 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "github>manifest-configuration-language/mcl-renovate-config:dependencies",
+    "github>manifest-configuration-language/mcl-renovate-config:self"
+  ]
+}
