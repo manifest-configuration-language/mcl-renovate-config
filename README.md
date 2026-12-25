@@ -34,7 +34,7 @@ let chart =
 
 ### OCI Helm charts
 
-Either write a literal `version` field directly inside `let options = ...`:
+Write a literal `version` field directly inside `let options = ...` (at top level or inside a helper function):
 
 ```mcl
 let chart = "oci://ghcr.io/example/charts/agent"
@@ -43,14 +43,6 @@ let options = helmOptions with:
   releaseName: "agent"
   namespace: namespace
   version: "1.2.3"
-```
-
-Or use adjacent top-level `chart` and `chartVersion` bindings (with or without a blank line):
-
-```mcl
-let chart = "oci://ghcr.io/example/charts/agent"
-
-let chartVersion = "1.2.3"
 ```
 
 ### Container images

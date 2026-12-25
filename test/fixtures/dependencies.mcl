@@ -5,7 +5,9 @@ let helmChart =
 
 let chart = "oci://ghcr.io/example/charts/worker"
 
-let chartVersion = "0.15.0"
+let options = helmOptions with:
+  version: "0.15.0"
+  releaseName: "worker"
 
 # renovate: datasource=github-releases depName=example/agent
 let agentVersion = "3.2.1"

@@ -62,13 +62,7 @@ let nonAdjacent =
   assert.deepEqual(matches(dependenciesPreset, "helmfile.yaml", source), []);
 });
 
-test("OCI chart and version bindings match adjacent chartVersion and options.version", () => {
-  for (const gap of ["\n", "\r\n\r\n"]) {
-    const input = 'let chart = "oci://ghcr.io/example/charts/worker"' + gap + 'let chartVersion = "0.15.0"\n';
-    assert.deepEqual(matches(dependenciesPreset, "apps/worker/app.mcl", input), [
-      { datasource: "docker", depName: "ghcr.io/example/charts/worker", currentValue: "0.15.0" },
-    ]);
-  }
+test("OCI chart matches literal options.version at top level and inside functions", () => {
   const optionsInput = `let chart = "oci://ghcr.io/example/charts/app"
 
 let baseValues: Map<String, Any> = manifest.loadOne("./values.yaml")
@@ -83,14 +77,24 @@ let options = fleet.helmOptions(fleet.clusters[cluster]) with:
   assert.deepEqual(matches(dependenciesPreset, "apps/app/app.mcl", optionsInput), [
     { datasource: "docker", depName: "ghcr.io/example/charts/app", currentValue: "8.5.0" },
   ]);
+  const fnInput = `let chart = "oci://ghcr.io/example/charts/runner"
+
+fn scaleSet(config: Cluster) -> List<Map<String, Any>>:
+  let options = helmOptions(config) with:
+    version: "0.15.1"
+    releaseName: "runner"`;
+  assert.deepEqual(matches(dependenciesPreset, "apps/runner/app.mcl", fnInput), [
+    { datasource: "docker", depName: "ghcr.io/example/charts/runner", currentValue: "0.15.1" },
+  ]);
   const ignored = `# let chart = "oci://ghcr.io/example/comment"
-let chartVersion = "0.1.1"
+let options = helmOptions with:
+  version: "0.1.1"
 let chart = "oci://ghcr.io/example/other"
 let values =
   version: "2.2.2"
-let chartVersion = "1.0.0"
 let chart = "oci://ghcr.io/example/computed"
-let chartVersion = "1.0.0" + suffix`;
+let options = helmOptions with:
+  version: "1.0.0" + suffix`;
   assert.deepEqual(matches(dependenciesPreset, "apps/worker/app.mcl", ignored), []);
 });
 
