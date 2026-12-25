@@ -2,14 +2,14 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "packageRules": [
     {
-      "description": "Regenerate mcl.lock with the mise-locked MCL CLI after updating MCL charts or CRD schemas (requires self-hosted allowedCommands)",
+      "description": "Regenerate mcl.lock directly with mcl without mise.lock (requires self-hosted allowedCommands)",
       "matchDepTypes": [
         "mcl-chart",
         "mcl-schema"
       ],
       "postUpgradeTasks": {
         "commands": [
-          "mise --locked exec github:manifest-configuration-language/mcl -- mcl update --all --project-dir {{{arg0}}}"
+          "mcl update --all --project-dir {{{arg0}}}"
         ],
         "fileFilters": [
           "{{{arg0}}}/mcl.lock"
@@ -18,13 +18,13 @@
       }
     },
     {
-      "description": "Regenerate mcl.lock with the mise-locked MCL CLI after updating the MCL CLI (requires self-hosted allowedCommands)",
+      "description": "Regenerate mcl.lock directly with mcl without mise.lock after updating the MCL CLI (requires self-hosted allowedCommands)",
       "matchPackageNames": [
         "manifest-configuration-language/mcl"
       ],
       "postUpgradeTasks": {
         "commands": [
-          "mise --locked exec github:manifest-configuration-language/mcl -- mcl update --all --project-dir {{{arg0}}}"
+          "mcl update --all --project-dir {{{arg0}}}"
         ],
         "fileFilters": [
           "{{{arg0}}}/mcl.lock"

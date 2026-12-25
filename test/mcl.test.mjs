@@ -134,7 +134,7 @@ test("self preset matches pinned preset references", () => {
   const source = `{
   "extends": [
     "github>manifest-configuration-language/mcl-renovate-config#v0.1.0",
-    "github>manifest-configuration-language/mcl-renovate-config:lockfileMise(k8s)#v0.1.0",
+    "github>manifest-configuration-language/mcl-renovate-config:lockfile(k8s)#v0.1.0",
     "github>manifest-configuration-language/mcl-renovate-config"
   ]
 }`;

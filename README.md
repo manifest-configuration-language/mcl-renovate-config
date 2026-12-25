@@ -72,10 +72,10 @@ Direct `source` URLs in `mcl.toml` are tracked for raw GitHub tags, prefixed cha
 
 ## Automatic `mcl.lock` updates (self-hosted Renovate)
 
-The default preset does not run any shell commands. On trusted self-hosted Renovate installations, opt in to one of the parameterized lockfile presets:
+The default preset does not run any shell commands because Renovate requires `allowedCommands` to be configured globally on self-hosted instances. On trusted self-hosted Renovate installations, opt in to the lockfile preset:
 
-- `github>manifest-configuration-language/mcl-renovate-config:lockfile(<projectDir>)` runs `mcl update --all --project-dir <projectDir>`
-- `github>manifest-configuration-language/mcl-renovate-config:lockfileMise(<projectDir>)` runs `mise --locked exec github:manifest-configuration-language/mcl -- mcl update --all --project-dir <projectDir>`
+- `github>manifest-configuration-language/mcl-renovate-config:lockfile(<projectDir>)` runs `mise --locked exec github:manifest-configuration-language/mcl -- mcl update --all --project-dir <projectDir>` (recommended default, using `mise.lock` as the source of truth)
+- `github>manifest-configuration-language/mcl-renovate-config:lockfileNoMise(<projectDir>)` runs `mcl update --all --project-dir <projectDir>` directly (opt-out when not using `mise.lock`)
 
 Both presets run once per branch (`executionMode: "branch"`) when `mcl-chart`, `mcl-schema`, or `manifest-configuration-language/mcl` changes, and limit committed changes to `<projectDir>/mcl.lock`.
 
@@ -87,7 +87,7 @@ allowedCommands: [
 ],
 ```
 
-When using `lockfileMise`, prefer the checkout's `mise.toml`/`mise.lock` pin instead of baking a separate `mcl` version into the Renovate container. Set `MISE_SAFE=1` and point `MISE_DATA_DIR`, `MISE_CACHE_DIR`, and `MISE_CONFIG_DIR` to writable directories if the container uses a read-only root filesystem.
+By default, `lockfile` uses the checkout's `mise.toml`/`mise.lock` pin instead of baking a separate `mcl` version into the Renovate container. Set `MISE_SAFE=1` and point `MISE_DATA_DIR`, `MISE_CACHE_DIR`, and `MISE_CONFIG_DIR` to writable directories if the container uses a read-only root filesystem.
 
 ## Development
 
