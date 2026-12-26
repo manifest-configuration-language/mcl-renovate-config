@@ -9,10 +9,10 @@
       ],
       "postUpgradeTasks": {
         "commands": [
-          "mise --locked exec github:manifest-configuration-language/mcl -- mcl update --all --project-dir {{{arg0}}}"
+          "mise --locked exec github:manifest-configuration-language/mcl -- mcl update --all --project-dir {{arg0}}"
         ],
         "fileFilters": [
-          "{{{arg0}}}/mcl.lock"
+          "{{arg0}}/mcl.lock"
         ],
         "executionMode": "branch"
       }
@@ -24,10 +24,10 @@
       ],
       "postUpgradeTasks": {
         "commands": [
-          "mise --locked exec github:manifest-configuration-language/mcl -- mcl update --all --project-dir {{{arg0}}}"
+          "mise --locked exec github:manifest-configuration-language/mcl -- mcl update --all --project-dir {{arg0}}"
         ],
         "fileFilters": [
-          "{{{arg0}}}/mcl.lock"
+          "{{arg0}}/mcl.lock"
         ],
         "executionMode": "branch"
       }

@@ -3,6 +3,8 @@ import { execFileSync } from "node:child_process";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import dependenciesPreset from "../dependencies.json" with { type: "json" };
+import lockfilePreset from "../lockfile.json" with { type: "json" };
+import lockfileNoMisePreset from "../lockfileNoMise.json" with { type: "json" };
 import selfPreset from "../self.json" with { type: "json" };
 
 function matches(preset, path, input) {
@@ -146,4 +148,17 @@ test("self preset matches pinned preset references", () => {
     { datasource: "github-releases", depName: "manifest-configuration-language/mcl-renovate-config", currentValue: "v0.1.0" },
     { datasource: "github-releases", depName: "manifest-configuration-language/mcl-renovate-config", currentValue: "v0.1.0" },
   ]);
+});
+
+test("lockfile presets use {{arg0}} placeholder without extra braces", () => {
+  for (const preset of [lockfilePreset, lockfileNoMisePreset]) {
+    for (const rule of preset.packageRules) {
+      const { commands, fileFilters, executionMode } = rule.postUpgradeTasks;
+      assert.equal(executionMode, "branch");
+      assert.deepEqual(fileFilters, ["{{arg0}}/mcl.lock"]);
+      assert.equal(commands.length, 1);
+      assert.ok(commands[0].endsWith("--project-dir {{arg0}}"), commands[0]);
+      assert.ok(!commands[0].includes("{{{arg0}}}"), commands[0]);
+    }
+  }
 });
